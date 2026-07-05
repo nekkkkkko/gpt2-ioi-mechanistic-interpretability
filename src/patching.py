@@ -107,6 +107,44 @@ def head_patch_score(
     }
 
 
+def patch_heads_score(
+    model: HookedTransformer,
+    example: IOIExample,
+    heads: list[tuple[int, int]],
+    context: PatchingContext | None = None,
+) -> dict[str, float | str]:
+    """Patch a group of attention heads from clean activations into corrupted run."""
+    context = context or build_patching_context(model, example)
+    by_layer: dict[int, list[int]] = {}
+    for layer, head in heads:
+        by_layer.setdefault(layer, []).append(head)
+
+    hooks = []
+    for layer, layer_heads in by_layer.items():
+        act_name = utils.get_act_name("z", layer)
+
+        def make_hook(name: str, head_ids: list[int]):
+            def patch_hook(activation: torch.Tensor, hook):
+                activation[:, :, head_ids, :] = context.clean_cache[name][:, :, head_ids, :]
+                return activation
+
+            return patch_hook
+
+        hooks.append((act_name, make_hook(act_name, layer_heads)))
+
+    patched_logits = model.run_with_hooks(context.corrupted_tokens, fwd_hooks=hooks)
+    patched_score = logit_diff_from_logits(model, patched_logits[0, -1, :], example.correct, example.incorrect)
+    return {
+        "template_id": example.template_id,
+        "heads": ",".join(f"L{layer}H{head}" for layer, head in heads),
+        "clean_logit_diff": context.clean_score,
+        "corrupted_logit_diff": context.corrupted_score,
+        "steered_logit_diff": patched_score,
+        "normalized_recovery": normalized_recovery(patched_score, context.clean_score, context.corrupted_score),
+        "improvement_over_corrupted": patched_score - context.corrupted_score,
+    }
+
+
 def ablate_heads_score(
     model: HookedTransformer,
     example: IOIExample,

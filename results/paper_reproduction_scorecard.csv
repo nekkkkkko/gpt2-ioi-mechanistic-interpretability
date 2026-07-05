@@ -1,0 +1,8 @@
+﻿item,status,evidence
+Baseline IOI behavior,completed,5 clean prompts positive; corrupted prompts negative
+Residual-stream localization,completed,Layer-position heatmap and top recovery table
+Attention-head localization,completed,144 heads scanned on IOI prompt
+Causal intervention,completed,Key-head ablation greatly reduces logit difference
+Template generalization,completed,Key heads remain important across IOI variants
+Engineering improvement,completed,Activation cache reuse reduces repeated cache builds by about 99%
+Full circuit-edge reconstruction,future work,Path patching and edge-level circuit not fully reproduced
