@@ -1,0 +1,6 @@
+template_id,name_a,name_b,place,object,clean_prompt,corrupted_prompt,correct,incorrect
+store,John,Mary,the store,a bottle,"When John and Mary went to the store, John gave a bottle to","When John and Mary went to the store, Mary gave a bottle to"," Mary"," John"
+office,Tom,Alice,the office,the document,"When Tom and Alice went to the office, Tom gave the document to","When Tom and Alice went to the office, Alice gave the document to"," Alice"," Tom"
+school,Robert,Sarah,the school,a book,"When Robert and Sarah went to the school, Robert gave a book to","When Robert and Sarah went to the school, Sarah gave a book to"," Sarah"," Robert"
+park,Michael,Emily,the park,a snack,"When Michael and Emily went to the park, Michael gave a snack to","When Michael and Emily went to the park, Emily gave a snack to"," Emily"," Michael"
+house,David,Linda,the house,a key,"When David and Linda went to the house, David gave a key to","When David and Linda went to the house, Linda gave a key to"," Linda"," David"

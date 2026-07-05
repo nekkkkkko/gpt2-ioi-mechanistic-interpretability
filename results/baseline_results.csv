@@ -1,0 +1,6 @@
+﻿template_id,clean_logit_diff,corrupted_logit_diff,clean_prompt,corrupted_prompt,correct,incorrect
+store,3.45538330078125,-4.1934967041015625,"When John and Mary went to the store, John gave a bottle to","When John and Mary went to the store, Mary gave a bottle to", Mary, John
+office,6.743747711181641,-3.7267990112304688,"When Tom and Alice went to the office, Tom gave the document to","When Tom and Alice went to the office, Alice gave the document to", Alice, Tom
+school,5.254264831542969,-3.9421615600585938,"When Robert and Sarah went to the school, Robert gave a book to","When Robert and Sarah went to the school, Sarah gave a book to", Sarah, Robert
+park,5.354240417480469,-4.665122985839844,"When Michael and Emily went to the park, Michael gave a snack to","When Michael and Emily went to the park, Emily gave a snack to", Emily, Michael
+house,2.9986724853515625,-4.491172790527344,"When David and Linda went to the house, David gave a key to","When David and Linda went to the house, Linda gave a key to", Linda, David
